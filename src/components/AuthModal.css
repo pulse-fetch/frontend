@@ -1,0 +1,39 @@
+/* Навешиваем flex, чтобы окно всегда было ровно по центру экрана */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;     /* Центрирование по вертикали */
+    justify-content: center;   /* Центрирование по горизонтали */
+    z-index: 1000;
+    padding: 20px;            /* Чтобы окно не прилипало к краям на смартфонах */
+    box-sizing: border-box;
+}
+
+/* Ограничиваем высоту самой модалки */
+.modal {
+    background: #1e1e2e;      /* Твоя темная тема */
+    border-radius: 12px;
+    width: 100%;
+    max-width: 400px;
+
+    /* Защита от выхода за границы экрана */
+    max-height: calc(100vh - 40px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;         /* Чтобы закругленные углы не ломались */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Форму внутри модалки делаем прокручиваемой, если она станет слишком большой */
+.modal-form {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;         /* Появится скролл только внутри формы, если экран очень маленький */
+}
